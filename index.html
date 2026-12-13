@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pomodoro Timer</title>
+  <title>番茄鐘</title>
   <style>
-    /* === 1. CSS: Style & Colors === */
+    /* === 1. CSS：深色模式與配色 === */
     :root {
-      --bg-color: #fff5f5;
-      --card-bg: #ffffff;
-      --accent-color: #d9534f;
-      --accent-hover: #c9302c;
-      --text-color: #333333;
-      --muted-text: #666666;
+      --bg-color: #181c20;
+      --card-bg: #252b30;
+      --accent-color: #81a88b;
+      --accent-hover: #6e9679;
+      --text-color: #e6e9e6;
+      --muted-text: #a6b0a9;
+      --button-bg: #363e42;
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-color);
@@ -31,52 +30,45 @@
       justify-content: center;
       padding: 16px;
     }
-
     .card {
       background-color: var(--card-bg);
       width: 100%;
-      max-width: 420px;
+      max-width: 480px;
       border-radius: 20px;
       padding: 32px 24px;
-      box-shadow: 0 10px 30px rgba(217, 83, 79, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       text-align: center;
     }
-
     h1 {
       font-size: 1.6rem;
       color: var(--accent-color);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
-
     .mode-tabs {
       display: flex;
       gap: 8px;
       justify-content: center;
       margin-bottom: 24px;
     }
-
     .mode-btn {
       flex: 1;
-      padding: 10px 12px;
+      padding: 10px 8px;
       border: 2px solid var(--accent-color);
       background-color: transparent;
       color: var(--accent-color);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .mode-btn.active {
       background-color: var(--accent-color);
-      color: #ffffff;
+      color: #18201a;
     }
-
     .mode-btn:hover:not(.active) {
-      background-color: rgba(217, 83, 79, 0.08);
+      background-color: rgba(129, 168, 139, 0.12);
     }
-
     .timer-display {
       font-size: 4.5rem;
       font-weight: 700;
@@ -85,23 +77,20 @@
       margin: 8px 0;
       font-variant-numeric: tabular-nums;
     }
-
     .status-text {
       font-size: 1rem;
       color: var(--muted-text);
       margin-bottom: 28px;
       min-height: 1.5em;
     }
-
     .controls {
       display: flex;
       gap: 10px;
       justify-content: center;
     }
-
     .ctrl-btn {
       flex: 1;
-      padding: 12px 16px;
+      padding: 12px 10px;
       border: none;
       border-radius: 10px;
       font-size: 1rem;
@@ -109,34 +98,27 @@
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.1s ease;
     }
-
     .ctrl-btn:active {
       transform: scale(0.97);
     }
-
     .btn-primary {
       background-color: var(--accent-color);
-      color: #ffffff;
+      color: #18201a;
     }
-
     .btn-primary:hover {
       background-color: var(--accent-hover);
     }
-
     .btn-secondary {
-      background-color: #f1f1f1;
+      background-color: var(--button-bg);
       color: var(--text-color);
     }
-
     .btn-secondary:hover {
-      background-color: #e2e2e2;
+      background-color: #465157;
     }
-
     .ctrl-btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
-
     @media (max-width: 400px) {
       .timer-display {
         font-size: 3.6rem;
@@ -144,81 +126,98 @@
       .card {
         padding: 24px 16px;
       }
+      .mode-btn {
+        font-size: 0.78rem;
+        padding: 10px 4px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- === 2. HTML: Structure & Buttons === -->
+  <!-- === 2. HTML：網頁結構與按鈕 === -->
   <main class="card">
-    <h1>Pomodoro Timer</h1>
-
+    <h1>番茄鐘</h1>
     <div class="mode-tabs">
-      <button id="focusBtn" class="mode-btn active" type="button">Focus (25 min)</button>
-      <button id="breakBtn" class="mode-btn" type="button">Short Break (5 min)</button>
+      <button id="focusBtn" class="mode-btn active" type="button">
+        25／5 模式
+      </button>
+      <button id="longBtn" class="mode-btn" type="button">
+        50／10 模式
+      </button>
     </div>
-
     <div id="timerDisplay" class="timer-display">25:00</div>
-    <p id="statusText" class="status-text">Time to focus!</p>
-
+    <p id="statusText" class="status-text">
+      準備開始專注！
+    </p>
     <div class="controls">
-      <button id="startBtn" class="ctrl-btn btn-primary" type="button">Start</button>
-      <button id="pauseBtn" class="ctrl-btn btn-secondary" type="button" disabled>Pause</button>
-      <button id="resetBtn" class="ctrl-btn btn-secondary" type="button">Reset</button>
+      <button id="startBtn" class="ctrl-btn btn-primary" type="button">
+        開始
+      </button>
+      <button id="pauseBtn" class="ctrl-btn btn-secondary" type="button" disabled>
+        暫停
+      </button>
+      <button id="resetBtn" class="ctrl-btn btn-secondary" type="button">
+        重置
+      </button>
     </div>
   </main>
-
   <script>
-    // === 3. JS: Timer Settings & Logic ===
+    // === 3. JavaScript：時間設定與功能 ===
+    // 兩種番茄鐘模式的時間設定
     const FOCUS_MINUTES = 25;
     const BREAK_MINUTES = 5;
-
+    const LONG_FOCUS_MINUTES = 50;
+    const LONG_BREAK_MINUTES = 10;
     let currentMode = "focus";
+    let currentPlan = "normal";
     let remainingSeconds = FOCUS_MINUTES * 60;
     let timerInterval = null;
-
+    // 取得 HTML 元素
     const focusBtn = document.getElementById("focusBtn");
-    const breakBtn = document.getElementById("breakBtn");
+    const longBtn = document.getElementById("longBtn");
     const timerDisplay = document.getElementById("timerDisplay");
     const statusText = document.getElementById("statusText");
     const startBtn = document.getElementById("startBtn");
     const pauseBtn = document.getElementById("pauseBtn");
     const resetBtn = document.getElementById("resetBtn");
-
+    // 將秒數轉換成 分鐘：秒數
     function formatTime(totalSeconds) {
       const minutes = Math.floor(totalSeconds / 60);
       const seconds = totalSeconds % 60;
       return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }
-
+    // 更新畫面上的時間
     function updateDisplay() {
       const formatted = formatTime(remainingSeconds);
       timerDisplay.textContent = formatted;
-      document.title = `${formatted} - Pomodoro Timer`;
+      document.title = `${formatted} - 番茄鐘`;
     }
-
+    // 結束提示音
     function playBeep() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-
         [0, 0.25].forEach((delay) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(880, now + delay);
           gain.gain.setValueAtTime(0.18, now + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.2);
+          gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            now + delay + 0.2
+          );
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + delay);
           osc.stop(now + delay + 0.2);
         });
       } catch (e) {
-        // Ignore audio errors if browser blocks autoplay
+        // 如果瀏覽器不允許播放音效，就忽略錯誤
       }
     }
-
+    // 停止計時器
     function stopTimer() {
       if (timerInterval !== null) {
         clearInterval(timerInterval);
@@ -227,66 +226,95 @@
       startBtn.disabled = false;
       pauseBtn.disabled = true;
     }
-
+    // 取得目前模式的專注時間
+    function getFocusTime() {
+      return currentPlan === "normal"
+        ? FOCUS_MINUTES
+        : LONG_FOCUS_MINUTES;
+    }
+    // 取得目前模式的休息時間
+    function getBreakTime() {
+      return currentPlan === "normal"
+        ? BREAK_MINUTES
+        : LONG_BREAK_MINUTES;
+    }
+    // 切換 25／5 或 50／10 模式
+    function switchPlan(plan) {
+      stopTimer();
+      currentPlan = plan;
+      if (plan === "normal") {
+        focusBtn.classList.add("active");
+        longBtn.classList.remove("active");
+      } else {
+        longBtn.classList.add("active");
+        focusBtn.classList.remove("active");
+      }
+      switchMode("focus");
+    }
+    // 切換專注或休息模式
     function switchMode(mode) {
       stopTimer();
       currentMode = mode;
       if (mode === "focus") {
-        remainingSeconds = FOCUS_MINUTES * 60;
-        focusBtn.classList.add("active");
-        breakBtn.classList.remove("active");
-        statusText.textContent = "Time to focus!";
+        remainingSeconds = getFocusTime() * 60;
+        statusText.textContent = "準備開始專注！";
       } else {
-        remainingSeconds = BREAK_MINUTES * 60;
-        breakBtn.classList.add("active");
-        focusBtn.classList.remove("active");
-        statusText.textContent = "Take a short break!";
+        remainingSeconds = getBreakTime() * 60;
+        statusText.textContent = "休息一下，放鬆心情！";
       }
       updateDisplay();
     }
-
+    // 開始倒數
     function startTimer() {
       if (timerInterval !== null) {
-        return; // Prevent duplicate intervals
+        return;
       }
       if (remainingSeconds <= 0) {
-        remainingSeconds = (currentMode === "focus" ? FOCUS_MINUTES : BREAK_MINUTES) * 60;
+        remainingSeconds = (
+          currentMode === "focus"
+            ? getFocusTime()
+            : getBreakTime()
+        ) * 60;
       }
-
       startBtn.disabled = true;
       pauseBtn.disabled = false;
-      statusText.textContent = currentMode === "focus" ? "Focusing..." : "Resting...";
-
+      statusText.textContent =
+        currentMode === "focus"
+          ? "專注中，加油！"
+          : "休息中，放鬆一下！";
       timerInterval = setInterval(() => {
         remainingSeconds -= 1;
         updateDisplay();
-
         if (remainingSeconds <= 0) {
           stopTimer();
           playBeep();
           statusText.textContent =
             currentMode === "focus"
-              ? "Focus session complete! Time for a break."
-              : "Break is over! Ready to focus?";
+              ? "專注時間結束！該休息一下了。"
+              : "休息結束！準備開始下一輪專注吧！";
         }
       }, 1000);
     }
-
+    // 暫停倒數
     function pauseTimer() {
       stopTimer();
-      statusText.textContent = "Paused";
+      statusText.textContent = "計時已暫停";
     }
-
+    // 重置計時器
     function resetTimer() {
       switchMode(currentMode);
     }
-
-    focusBtn.addEventListener("click", () => switchMode("focus"));
-    breakBtn.addEventListener("click", () => switchMode("break"));
+    // === 4. 按鈕事件 ===
+    focusBtn.addEventListener("click", () => {
+      switchPlan("normal");
+    });
+    longBtn.addEventListener("click", () => {
+      switchPlan("long");
+    });
     startBtn.addEventListener("click", startTimer);
     pauseBtn.addEventListener("click", pauseTimer);
     resetBtn.addEventListener("click", resetTimer);
-
+    // 初始化畫面
     updateDisplay();
   </script>
 </body>
