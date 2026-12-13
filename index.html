@@ -119,6 +119,17 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+    /* 個人資料顯示 */
+    .student-info {
+      position: fixed;
+      bottom: 15px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: var(--muted-text);
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
     @media (max-width: 400px) {
       .timer-display {
         font-size: 3.6rem;
@@ -161,8 +172,12 @@
       </button>
     </div>
   </main>
+  <!-- === 3. 個人資料 === -->
+  <footer class="student-info">
+    林宜霈 ｜ 學號末三碼：150
+  </footer>
+  <!-- === 4. JavaScript：時間設定與功能 === -->
   <script>
-    // === 3. JavaScript：時間設定與功能 ===
     // 兩種番茄鐘模式的時間設定
     const FOCUS_MINUTES = 25;
     const BREAK_MINUTES = 5;
@@ -304,7 +319,7 @@
     function resetTimer() {
       switchMode(currentMode);
     }
-    // === 4. 按鈕事件 ===
+    // === 5. 按鈕事件 ===
     focusBtn.addEventListener("click", () => {
       switchPlan("normal");
     });
